@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Car{% endblock %}
+
+{% block content %}
+<section class="add-car-section">
+    <div class="add-car-container">
+        <h1 class="section-title">Add New Car</h1>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('add_car') }}" enctype="multipart/form-data" class="add-car-form">
+            <div class="form-group">
+                <label for="car_name">Car Name</label>
+                <input type="text" id="car_name" name="car_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="brand">Brand</label>
+                <input type="text" id="brand" name="brand" required>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Model</label>
+                <input type="text" id="model" name="model" required>
+            </div>
+
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="number" id="year" name="year" required min="2000" max="2030">
+            </div>
+
+            <div class="form-group">
+                <label for="price_per_day">Price per Day (₹)</label>
+                <input type="number" id="price_per_day" name="price_per_day" required min="100" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="car_image">Car Image</label>
+                <input type="file" id="car_image" name="car_image" accept="image/*" required>
+                <small>Supported formats: JPG, PNG, GIF (Max 5MB)</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Add Car</button>
+                <a href="{{ url_for('manage_cars') }}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

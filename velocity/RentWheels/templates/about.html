@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<section class="about-section" style="background: linear-gradient(180deg, rgba(7,20,33,0.85), rgba(7,20,33,0.85)), url('{{ url_for('static', filename='images/home.jpg') }}') center/cover; background-attachment: fixed;">
+    <div class="about-container about-overlay">
+        <h1 class="section-title">About VELOCITY</h1>
+        <p class="about-intro">At <b>VELOCITY</b>, we are dedicated to providing top-quality car rental services with a seamless and hassle-free experience. Whether it's a weekend getaway, a business trip, or a long journey, we ensure you get the perfect ride at the best price.</p>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Why Choose VELOCITY?</h2>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> <strong>Diverse Fleet</strong> – Choose from economy to luxury cars</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Affordable Pricing</strong> – No hidden charges, full transparency</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Easy Booking</strong> – User-friendly platform with quick reservations</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Reliable Service</strong> – 24/7 customer support & roadside assistance</li>
+                </ul>
+            
+
+            <div class="mission-section"> 
+                <h2 class="mission-title">Our Mission</h2>
+                <p>At <b>VELOCITY</b>, we aim to provide <strong>affordable, reliable, and convenient car rentals</strong> with exceptional service and well-maintained vehicles to ensure a seamless travel experience for all.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

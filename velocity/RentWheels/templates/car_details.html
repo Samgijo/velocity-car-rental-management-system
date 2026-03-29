@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}{{ car.car_name }} Details - VELOCITY{% endblock %}
+
+{% block content %}
+<div class="car-details-container">
+    <a href="{{ url_for('car_listings') }}" class="back-link">← Back to Car Listings</a>
+    
+    <div class="car-details-content">
+        <div class="car-details-image">
+            <img src="{{ url_for('static', filename='images/cars/' + car.image_url) }}" alt="{{ car.car_name }}" class="car-image-large">
+        </div>
+        
+        <div class="car-details-info">
+            <h1>{{ car.car_name }}</h1>
+            
+            <div class="car-details-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Brand:</span>
+                    <span class="spec-value">{{ car.brand }}</span>
+                </div>
+                
+                <div class="spec-item">
+                    <span class="spec-label">Model:</span>
+                    <span class="spec-value">{{ car.model }}</span>
+                </div>
+                
+                <div class="spec-item">
+                    <span class="spec-label">Year:</span>
+                    <span class="spec-value">{{ car.year }}</span>
+                </div>
+                
+                <div class="spec-item">
+                    <span class="spec-label">Price Per Day:</span>
+                    <span class="spec-value price-highlight">₹{{ "%.2f"|format(car.price_per_day) }}</span>
+                </div>
+            </div>
+            
+            <div class="car-details-actions">
+                <a href="{{ url_for('book_car', car_id=car.car_id) }}" class="btn book-btn">Book This Car</a>
+                <a href="{{ url_for('car_listings') }}" class="btn cancel-btn">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .car-details-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #007bff;
+        text-decoration: none;
+        font-size: 16px;
+    }
+    
+    .back-link:hover {
+        text-decoration: underline;
+    }
+    
+    .car-details-content {
+        display: flex;
+        gap: 40px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .car-details-image {
+        flex: 1;
+        min-width: 300px;
+    }
+    
+    .car-image-large {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+    
+    .car-details-info {
+        flex: 1;
+    }
+    
+    .car-details-info h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    .car-details-specs {
+        margin-bottom: 30px;
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    
+    .spec-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .spec-item:last-child {
+        border-bottom: none;
+    }
+    
+    .spec-label {
+        font-weight: 600;
+        color: #555;
+    }
+    
+    .spec-value {
+        color: #333;
+        font-size: 16px;
+    }
+    
+    .price-highlight {
+        font-size: 24px;
+        font-weight: bold;
+        color: #28a745;
+    }
+    
+    .car-details-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+    
+    .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+    
+    .book-btn {
+        background-color: #007bff;
+        color: white;
+        flex: 1;
+    }
+    
+    .book-btn:hover {
+        background-color: #0056b3;
+    }
+    
+    .cancel-btn {
+        background-color: #6c757d;
+        color: white;
+        flex: 1;
+    }
+    
+    .cancel-btn:hover {
+        background-color: #545b62;
+    }
+    
+    @media (max-width: 768px) {
+        .car-details-content {
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .car-details-actions {
+            flex-direction: column;
+        }
+        
+        .book-btn, .cancel-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+{% endblock %}

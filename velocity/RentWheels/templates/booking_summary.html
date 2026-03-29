@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">📊 Booking Summary</h1>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Car Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Rental Price</th>
+                    <th>Status</th>
+                    <th>Payment Status</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td><strong>#{{ booking.booking_id }}</strong></td>
+                    <td>{{ booking.user_name }}</td>
+                    <td>{{ booking.email }}</td>
+                    <td>{{ booking.car_name }}</td>
+                    <td>{{ booking.start_date }}</td>
+                    <td>{{ booking.end_date }}</td>
+                    <td>${{ "%.2f"|format(booking.total_price) }}</td>
+                    <td>
+                        <span class="badge {% if booking.booking_status == 'Confirmed' %}bg-success{% elif booking.booking_status == 'Pending' %}bg-warning{% elif booking.booking_status == 'Cancelled' %}bg-danger{% else %}bg-secondary{% endif %}">
+                            {{ booking.booking_status }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge {% if booking.payment_status == 'Completed' %}bg-success{% elif booking.payment_status == 'Pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                            {{ booking.payment_status }}
+                        </span>
+                    </td>
+                    <td><strong>${{ "%.2f"|format(booking.total_amount or 0) }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Total Bookings</h5>
+                    <p class="card-text fs-4"><strong>{{ bookings|length }}</strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Total Revenue</h5>
+                    <p class="card-text fs-4"><strong>${{ "%.2f"|format(bookings|map(attribute='total_amount')|sum) }}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        📭 No bookings found.
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">← Back to Admin Panel</a>
+    </div>
+</div>
+{% endblock %}
